@@ -26,6 +26,7 @@
 - **Интерактив и триаж**: `issues: write`, `contents: read`, `id-token: write` (для OIDC).
 - **Авторевью**: `pull-requests: write` (только для публикации комментария), `contents: read`, `checks: read`. 
 - *Важно:* Агенту в режиме ревью **не даются** права `contents: write` или `pull-requests: write` для создания коммитов/аппрувов.
+- **Защита от недоверенных форков:** Workflow проверяет, что PR пришёл из того же репозитория (`github.event.pull_request.head.repo.full_name == github.repository`). PR из внешних форков не получают доступ к секретам модели и не запускаются через `pull_request_target`.
 
 ## 6. Как организовать процесс?
 - Агент выступает как "первый ревьюер" или помощник.
