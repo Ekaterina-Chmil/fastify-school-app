@@ -1,0 +1,12 @@
+name: test-stop
+
+on:
+  workflow_dispatch:
+
+jobs:
+  dummy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Sleep
+        run: sleep 120
