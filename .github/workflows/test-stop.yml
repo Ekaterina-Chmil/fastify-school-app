@@ -3,6 +3,10 @@ name: test-stop
 on:
   workflow_dispatch:
 
+concurrency:
+  group: test-stop-demo
+  cancel-in-progress: true
+
 jobs:
   dummy:
     runs-on: ubuntu-latest
